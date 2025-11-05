@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", "Inter Fallback";
+}
+
+:root {
+  /* Dark modern palette using only black, grey & white */
+  --background: 0 0% 6%;         /* Deep black background */
+  --foreground: 0 0% 95%;        /* Off-white text */
+  
+  --card-bg: 0 0% 10%;           /* Slightly lighter black for cards */
+  --card-border: 0 0% 20%;       /* Subtle grey borders */
+  --hover-bg: 0 0% 14%;          /* Hover dark grey */
+
+  /* Accent tones - grey & white based */
+  --primary-accent: 0 0% 85%;    /* Soft light grey */
+  --secondary-accent: 0 0% 65%;  /* Medium grey */
+
+  /* Status colors (neutralized) */
+  --success: 120 1% 60%;
+  --error: 0 1% 60%;
+  --warning: 40 1% 60%;
+}
+
+@layer base {
+  body {
+    @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] font-sans antialiased;
+  }
+}
+
+/* Buttons */
+.btn-primary {
+  @apply bg-[hsl(var(--foreground))] text-black font-semibold py-3 px-6 rounded-lg 
+  transition-all duration-200 hover:bg-[hsl(var(--secondary-accent))] hover:text-white 
+  hover:shadow-md hover:shadow-[hsl(var(--foreground))]/10;
+}
+
+.btn-secondary {
+  @apply border border-[hsl(var(--secondary-accent))] text-[hsl(var(--secondary-accent))] 
+  hover:bg-[hsl(var(--secondary-accent))]/20 font-semibold py-2.5 px-5 rounded-lg 
+  transition-all duration-200;
+}
+
+/* Card and section containers */
+.card {
+  @apply bg-[hsl(var(--card-bg))] border border-[hsl(var(--card-border))] rounded-xl p-6 shadow-sm hover:bg-[hsl(var(--hover-bg))] transition-all duration-200;
+}
+
+/* Simple slide-up animation */
+@keyframes slide-up {
+  from {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
